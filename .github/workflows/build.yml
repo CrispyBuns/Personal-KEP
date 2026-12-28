@@ -35,15 +35,13 @@ jobs:
           make -j"$(nproc)"
           sudo make install
 
-      - name: Build KEP ROMs
-        run: make -j"$(nproc)"
+      - name: Build KEP
+        run: make kep
 
-      - name: Upload compiled ROMs
+      - name: Upload compiled KEP ROM
         uses: actions/upload-artifact@v4
         with:
-          name: KEP-ROMs
-          path: |
-            kep.gbc
-            kep_debug.gbc
+          name: KEP-ROM
+          path: kep.gbc
           if-no-files-found: error
           retention-days: 30
