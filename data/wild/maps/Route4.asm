@@ -3,8 +3,8 @@ Route4WildMons:
 	db 11, MANKEY
 	db 11, PIDGEY
 	db 11, MANKEY
-	db 12, BLASTYKE
-	db 10, RATATTA
+	db 12, PIDGEY
+	db 10, PIDGEY
 	db 11, EKANS
 	db 11, VULPIII
 	db 12, VULPIII
