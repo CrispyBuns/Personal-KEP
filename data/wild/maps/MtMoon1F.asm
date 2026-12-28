@@ -1,8 +1,8 @@
 MtMoon1FWildMons:
 	def_grass_wildmons 10 ; encounter rate
-	db  8, GEODUDE
+	db  8, BLASTYKE
 	db  7, GASTLY
-	db  9, GEODUDE
+	db  9, BLASTYKE
 	db  8, GEODUDE
 	db  6, BITTYBAT
 	db  9, GASTLY

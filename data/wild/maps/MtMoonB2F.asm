@@ -1,9 +1,9 @@
 MtMoonB2FWildMons:
 	def_grass_wildmons 10 ; encounter rate
 	db  9, GASTLY
-	db  9, GEODUDE
+	db  9, BLASTYKE
 	db 10, GASTLY
-	db 10, GEODUDE
+	db 10, BLASTYKE
 	db 10, GEODUDE
 	db 10, PARAS
 	db 11, SANDSHREW
