@@ -6,7 +6,7 @@ MtMoonPokecenter_TextPointers:
 	dw MtMoonHealNurseText
 	dw MtMoonPokecenterText2
 	dw MtMoonPokecenterText3
-	dw ScreamTailSalesmanText
+	dw MtMoonFossilReviverText
 	dw MtMoonPokecenterText5
 	dw MtMoonTradeNurseText
 	dw MtMoonPokecenterText6
@@ -22,70 +22,100 @@ MtMoonPokecenterText3:
 	text_far _MtMoonPokecenterText3
 	text_end
 
-ScreamTailSalesmanText:
-	text_asm
-	CheckEvent EVENT_BOUGHT_SCREAM_TAIL, 1
-	jp c, .alreadyBoughtScreamTail
-	ld hl, .Text1
-	call PrintText
-	ld a, MONEY_BOX
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	call YesNoChoice
-	ld a, [wCurrentMenuItem]
+MtMoonPokecenter_GetFossilsInBag:
+; Construct a list of all fossils in the player's bag.
+	xor a
+	ld [wFilteredBagItemsCount], a
+	ld de, wFilteredBagItems
+	ld hl, MtMoonPokecenterFossilsList
+.loop
+	ld a, [hli]
 	and a
-	jp nz, .choseNo
-	ldh [hMoney], a
-	ldh [hMoney + 2], a
-	ld a, $5
-	ldh [hMoney + 1], a
-	call HasEnoughMoney
-	jr nc, .enoughMoney
-	ld hl, .NoMoneyText
-	jr .printText
-.enoughMoney
-	lb bc, SCREAM_TAIL, 5
+	jr z, .done
+	push hl
+	push de
+	ld [wd11e], a
+	ld b, a
+	predef GetQuantityOfItemInBag
+	pop de
+	pop hl
+	ld a, b
+	and a
+	jr z, .loop
+	ld a, [wd11e]
+	ld [de], a
+	inc de
+	push hl
+	ld hl, wFilteredBagItemsCount
+	inc [hl]
+	pop hl
+	jr .loop
+.done
+	ld a, $ff
+	ld [de], a
+	ret
+
+MtMoonPokecenterFossilsList:
+	db DOME_FOSSIL
+	db HELIX_FOSSIL
+	db OLD_AMBER
+	db WING_FOSSIL
+	db 0
+
+MtMoonFossilReviverText:
+	text_asm
+	CheckEvent EVENT_GAVE_FOSSIL_TO_LAB
+	jr nz, .fossilAlreadyGiven
+	ld hl, .IntroText
+	call PrintText
+	call MtMoonPokecenter_GetFossilsInBag
+	ld a, [wFilteredBagItemsCount]
+	and a
+	jr z, .noFossils
+	farcall GiveFossilToCinnabarLab
+	jr .done
+.noFossils
+	ld hl, .NoFossilsText
+	call PrintText
+	jr .done
+.fossilAlreadyGiven
+	CheckEventAfterBranchReuseA EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_GAVE_FOSSIL_TO_LAB
+	jr z, .fossilReady
+	ld hl, .StillRevivingText
+	call PrintText
+	jr .done
+.fossilReady
+	call MtMoonPokecenter_LoadFossilItemAndMonName
+	ld hl, .FossilReadyText
+	call PrintText
+	SetEvent EVENT_LAB_HANDING_OVER_FOSSIL_MON
+	ld a, [wFossilMon]
+	ld b, a
+	ld c, 35
 	call GivePokemon
 	jr nc, .done
-	xor a
-	ld [wPriceTemp], a
-	ld [wPriceTemp + 2], a
-	ld a, $5
-	ld [wPriceTemp + 1], a
-	ld hl, wPriceTemp + 2
-	ld de, wPlayerMoney + 2
-	ld c, $3
-	predef SubBCDPredef
-	ld a, MONEY_BOX
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	SetEvent EVENT_BOUGHT_SCREAM_TAIL
-	jr .done
-.choseNo
-	ld hl, .RefuseText
-	jr .printText
-.alreadyBoughtScreamTail
-	ld hl, .Text2
-.printText
-	call PrintText
+	ResetEvents EVENT_GAVE_FOSSIL_TO_LAB, EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_LAB_HANDING_OVER_FOSSIL_MON
 .done
 	jp TextScriptEnd
 
-.Text1
-	text_far _ScreamTailSalesmanText1
+.IntroText
+	text_far _MtMoonFossilReviverIntroText
 	text_end
 
-.RefuseText
-	text_far _ScreamTailSalesmanNoText
+.NoFossilsText
+	text_far _MtMoonFossilReviverNoFossilsText
 	text_end
 
-.NoMoneyText
-	text_far _ScreamTailSalesmanNoMoneyText
+.StillRevivingText
+	text_far _MtMoonFossilReviverStillRevivingText
 	text_end
 
-.Text2
-	text_far _ScreamTailSalesmanText2
+.FossilReadyText
+	text_far _Lab4Text_75dd5
 	text_end
+
+MtMoonPokecenter_LoadFossilItemAndMonName:
+	farjp LoadFossilItemAndMonName
 
 MtMoonPokecenterText5:
 	text_far _MtMoonPokecenterText5
