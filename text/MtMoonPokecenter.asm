@@ -16,32 +16,35 @@ _MtMoonPokecenterText3::
 	cont "news!"
 	done
 
-_MagikarpSalesmanText1::
-	text "SALESMAN: Hello,"
-	line "there! Have I got"
-	cont "a deal for you!"
-
-	para "I'll let you have"
-	line "a swell MAGIKARP"
-	cont "for just ¥500!"
-	cont "What do you say?"
+_ScreamTailSalesmanText1::
+	text "SALESMAN: Hey,"
+	line "trainer! Found"
+	cont "something rare!"
+ 
+	para "A strange PINK"
+	line "SCREAM TAIL from"
+	cont "far in the past!"
+ 
+	para "It's yours for"
+	line "just ¥500! Deal?"
 	done
 
-_MagikarpSalesmanNoText::
-	text "No? I'm only"
-	line "doing this as a"
-	cont "favor to you!"
+_ScreamTailSalesmanNoText::
+	text "Not interested?"
+	line "This little one"
+	cont "is one of a kind!"
 	done
 
-_MagikarpSalesmanNoMoneyText::
-	text "You'll need more"
-	line "money than that!"
+_ScreamTailSalesmanNoMoneyText::
+	text "You'll need"
+	line "¥500 first!"
 	done
 
-_MagikarpSalesmanText2::
-	text "SALESMAN: Well, I"
-	line "don't give any"
-	cont "refunds!"
+_ScreamTailSalesmanText2::
+	text "Take good care"
+	line "of that SCREAM"
+	cont "TAIL! You won't"
+	cont "find another!"
 	done
 
 _MtMoonPokecenterText5::

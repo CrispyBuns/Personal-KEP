@@ -6,7 +6,7 @@ MtMoonPokecenter_TextPointers:
 	dw MtMoonHealNurseText
 	dw MtMoonPokecenterText2
 	dw MtMoonPokecenterText3
-	dw MagikarpSalesmanText
+	dw ScreamTailSalesmanText
 	dw MtMoonPokecenterText5
 	dw MtMoonTradeNurseText
 	dw MtMoonPokecenterText6
@@ -22,10 +22,10 @@ MtMoonPokecenterText3:
 	text_far _MtMoonPokecenterText3
 	text_end
 
-MagikarpSalesmanText:
+ScreamTailSalesmanText:
 	text_asm
-	CheckEvent EVENT_BOUGHT_MAGIKARP, 1
-	jp c, .alreadyBoughtMagikarp
+	CheckEvent EVENT_BOUGHT_SCREAM_TAIL, 1
+	jp c, .alreadyBoughtScreamTail
 	ld hl, .Text1
 	call PrintText
 	ld a, MONEY_BOX
@@ -44,7 +44,7 @@ MagikarpSalesmanText:
 	ld hl, .NoMoneyText
 	jr .printText
 .enoughMoney
-	lb bc, MAGIKARP, 5
+	lb bc, SCREAM_TAIL, 5
 	call GivePokemon
 	jr nc, .done
 	xor a
@@ -59,12 +59,12 @@ MagikarpSalesmanText:
 	ld a, MONEY_BOX
 	ld [wTextBoxID], a
 	call DisplayTextBoxID
-	SetEvent EVENT_BOUGHT_MAGIKARP
+	SetEvent EVENT_BOUGHT_SCREAM_TAIL
 	jr .done
 .choseNo
 	ld hl, .RefuseText
 	jr .printText
-.alreadyBoughtMagikarp
+.alreadyBoughtScreamTail
 	ld hl, .Text2
 .printText
 	call PrintText
@@ -72,19 +72,19 @@ MagikarpSalesmanText:
 	jp TextScriptEnd
 
 .Text1
-	text_far _MagikarpSalesmanText1
+	text_far _ScreamTailSalesmanText1
 	text_end
 
 .RefuseText
-	text_far _MagikarpSalesmanNoText
+	text_far _ScreamTailSalesmanNoText
 	text_end
 
 .NoMoneyText
-	text_far _MagikarpSalesmanNoMoneyText
+	text_far _ScreamTailSalesmanNoMoneyText
 	text_end
 
 .Text2
-	text_far _MagikarpSalesmanText2
+	text_far _ScreamTailSalesmanText2
 	text_end
 
 MtMoonPokecenterText5:
