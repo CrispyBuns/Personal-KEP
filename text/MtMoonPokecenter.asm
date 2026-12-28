@@ -16,35 +16,45 @@ _MtMoonPokecenterText3::
 	cont "news!"
 	done
 
-_MtMoonFossilReviverIntroText::
-	text "Hey there!"
+_MtMoonAerodactylDealerIntroText::
+	text "Psst! Hey, kid!"
 
-	para "I'm a fossil"
-	line "restoration"
-	cont "specialist."
+	para "I've got a rare"
+	line "AERODACTYL!"
 
-	para "Bring me any"
-	line "fossils you find,"
-	cont "and I'll revive"
-	cont "the #MON inside!"
-	prompt
-
-_MtMoonFossilReviverNoFossilsText::
-	text "You don't have"
-	line "any fossils for"
-	cont "me to restore."
-
-	para "Come back when"
-	line "you find one!"
+	para "This fossil flyer"
+	line "is one of a kind."
+	cont "Want to take it"
+	cont "off my hands?"
 	done
 
-_MtMoonFossilReviverStillRevivingText::
-	text "The restoration"
-	line "machine is still"
-	cont "working!"
+_MtMoonAerodactylDealerReceivedText::
+	text "It's yours!"
+	line "Treat that AERO-"
+	cont "DACTYL right!"
+	prompt
 
-	para "Come back after"
-	line "a little while."
+_MtMoonAerodactylDealerRefusedText::
+	text "No deal? Hah!"
+	line "The offer stands"
+	cont "if you change"
+	cont "your mind."
+	done
+
+_MtMoonAerodactylDealerPartyFullText::
+	text "Whoa there!"
+	line "You can't carry"
+	cont "another #MON."
+	para "Make room first,"
+	line "then come see me."
+	done
+
+_MtMoonAerodactylDealerAlreadyGotText::
+	text "I already gave"
+	line "you my AERODACTYL!"
+	para "Take good care"
+	line "of that ancient"
+	cont "flying beast."
 	done
 
 _MtMoonPokecenterText5::
