@@ -1,10 +1,10 @@
 Route4WildMons:
 	def_grass_wildmons 20 ; encounter rate
-	db 11, BLASTYKE
+	db 11, RATATTA
 	db 11, PIDGEY
 	db 11, MANKEY
 	db 12, BLASTYKE
-	db 10, EKANS
+	db 10, RATATTA
 	db 11, EKANS
 	db 11, VULPIII
 	db 12, VULPIII
