@@ -6,7 +6,7 @@ MtMoonPokecenter_TextPointers:
 	dw MtMoonHealNurseText
 	dw MtMoonPokecenterText2
 	dw MtMoonPokecenterText3
-	dw MtMoonFossilReviverText
+	dw MtMoonAerodactylDealerText
 	dw MtMoonPokecenterText5
 	dw MtMoonTradeNurseText
 	dw MtMoonPokecenterText6
@@ -22,100 +22,59 @@ MtMoonPokecenterText3:
 	text_far _MtMoonPokecenterText3
 	text_end
 
-MtMoonPokecenter_GetFossilsInBag:
-; Construct a list of all fossils in the player's bag.
-	xor a
-	ld [wFilteredBagItemsCount], a
-	ld de, wFilteredBagItems
-	ld hl, MtMoonPokecenterFossilsList
-.loop
-	ld a, [hli]
-	and a
-	jr z, .done
-	push hl
-	push de
-	ld [wd11e], a
-	ld b, a
-	predef GetQuantityOfItemInBag
-	pop de
-	pop hl
-	ld a, b
-	and a
-	jr z, .loop
-	ld a, [wd11e]
-	ld [de], a
-	inc de
-	push hl
-	ld hl, wFilteredBagItemsCount
-	inc [hl]
-	pop hl
-	jr .loop
-.done
-	ld a, $ff
-	ld [de], a
-	ret
-
-MtMoonPokecenterFossilsList:
-	db DOME_FOSSIL
-	db HELIX_FOSSIL
-	db OLD_AMBER
-	db WING_FOSSIL
-	db 0
-
-MtMoonFossilReviverText:
+MtMoonAerodactylDealerText:
 	text_asm
-	CheckEvent EVENT_GAVE_FOSSIL_TO_LAB
-	jr nz, .fossilAlreadyGiven
+	CheckEvent EVENT_GOT_AERODACTYL
+	jr nz, .alreadyGotAerodactyl
 	ld hl, .IntroText
 	call PrintText
-	call MtMoonPokecenter_GetFossilsInBag
-	ld a, [wFilteredBagItemsCount]
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
 	and a
-	jr z, .noFossils
-	farcall GiveFossilToCinnabarLab
-	jr .done
-.noFossils
-	ld hl, .NoFossilsText
-	call PrintText
-	jr .done
-.fossilAlreadyGiven
-	CheckEventAfterBranchReuseA EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_GAVE_FOSSIL_TO_LAB
-	jr z, .fossilReady
-	ld hl, .StillRevivingText
-	call PrintText
-	jr .done
-.fossilReady
-	call MtMoonPokecenter_LoadFossilItemAndMonName
-	ld hl, .FossilReadyText
-	call PrintText
-	SetEvent EVENT_LAB_HANDING_OVER_FOSSIL_MON
-	ld a, [wFossilMon]
+	jr nz, .refused
+	ld a, AERODACTYL
 	ld b, a
 	ld c, 12
 	call GivePokemon
-	jr nc, .done
-	ResetEvents EVENT_GAVE_FOSSIL_TO_LAB, EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_LAB_HANDING_OVER_FOSSIL_MON
+	jr nc, .partyFull
+	SetEvent EVENT_GOT_AERODACTYL
+	ld hl, .ReceivedText
+	call PrintText
+	jr .done
+.refused
+	ld hl, .RefusedText
+	call PrintText
+	jr .done
+.partyFull
+	ld hl, .PartyFullText
+	call PrintText
+	jr .done
+.alreadyGotAerodactyl
+	ld hl, .AlreadyGotText
+	call PrintText
 .done
 	jp TextScriptEnd
 
 .IntroText
-	text_far _MtMoonFossilReviverIntroText
+	text_far _MtMoonAerodactylDealerIntroText
 	text_end
 
-.NoFossilsText
-	text_far _MtMoonFossilReviverNoFossilsText
+.ReceivedText
+	text_far _MtMoonAerodactylDealerReceivedText
+	sound_get_item_1
 	text_end
 
-.StillRevivingText
-	text_far _MtMoonFossilReviverStillRevivingText
+.RefusedText
+	text_far _MtMoonAerodactylDealerRefusedText
 	text_end
 
-.FossilReadyText
-	text_far _Lab4Text_75dd5
+.PartyFullText
+	text_far _MtMoonAerodactylDealerPartyFullText
 	text_end
 
-MtMoonPokecenter_LoadFossilItemAndMonName:
-	farjp LoadFossilItemAndMonName
+.AlreadyGotText
+	text_far _MtMoonAerodactylDealerAlreadyGotText
+	text_end
 
 MtMoonPokecenterText5:
 	text_far _MtMoonPokecenterText5
