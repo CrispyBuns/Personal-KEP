@@ -1,0 +1,47 @@
+name: Build KEP
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout KEP
+        uses: actions/checkout@v4
+
+      - name: Install RGBDS build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bison libpng-dev
+
+      - name: Checkout RGBDS 0.6.1
+        uses: actions/checkout@v4
+        with:
+          repository: gbdev/rgbds
+          ref: v0.6.1
+          path: rgbds
+
+      - name: Build and install RGBDS
+        working-directory: rgbds
+        run: |
+          make -j"$(nproc)"
+          sudo make install
+
+      - name: Build KEP
+        run: make kep
+
+      - name: Upload compiled KEP ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: KEP-ROM
+          path: kep.gbc
+          if-no-files-found: error
+          retention-days: 30
