@@ -16,35 +16,35 @@ _MtMoonPokecenterText3::
 	cont "news!"
 	done
 
-_ScreamTailSalesmanText1::
-	text "SALESMAN: Hey,"
-	line "trainer! Found"
-	cont "something rare!"
- 
-	para "A strange PINK"
-	line "SCREAM TAIL from"
-	cont "far in the past!"
- 
-	para "It's yours for"
-	line "just ¥500! Deal?"
+_MtMoonFossilReviverIntroText::
+	text "Hey there!"
+
+	para "I'm a fossil"
+	line "restoration"
+	cont "specialist."
+
+	para "Bring me any"
+	line "fossils you find,"
+	cont "and I'll revive"
+	cont "the #MON inside!"
+	prompt
+
+_MtMoonFossilReviverNoFossilsText::
+	text "You don't have"
+	line "any fossils for"
+	cont "me to restore."
+
+	para "Come back when"
+	line "you find one!"
 	done
 
-_ScreamTailSalesmanNoText::
-	text "Not interested?"
-	line "This little one"
-	cont "is one of a kind!"
-	done
+_MtMoonFossilReviverStillRevivingText::
+	text "The restoration"
+	line "machine is still"
+	cont "working!"
 
-_ScreamTailSalesmanNoMoneyText::
-	text "You'll need"
-	line "¥500 first!"
-	done
-
-_ScreamTailSalesmanText2::
-	text "Take good care"
-	line "of that SCREAM"
-	cont "TAIL! You won't"
-	cont "find another!"
+	para "Come back after"
+	line "a little while."
 	done
 
 _MtMoonPokecenterText5::
