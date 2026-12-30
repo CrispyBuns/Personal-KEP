@@ -1,5 +1,5 @@
 ViridianForestWildMons:
-	def_grass_wildmons 8 ; encounter rate
+	def_grass_wildmons 10 ; encounter rate
 	db  5, BLASTYKE
 	db  5, KOTORA
 	db  4, BLASTYKE
