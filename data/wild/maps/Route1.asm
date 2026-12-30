@@ -1,9 +1,9 @@
 Route1WildMons:
 	def_grass_wildmons 20 ; encounter rate
 	db  2, BLASTYKE
-	db  2, BLASTYKE
+	db  2, COINPUR
 	db  3, COINPUR
-	db  3, BLASTYKE
+	db  3, PIDGEY
 	db  2, COINPUR
 	db  3, COINPUR
 	db  3, PIDGEY
